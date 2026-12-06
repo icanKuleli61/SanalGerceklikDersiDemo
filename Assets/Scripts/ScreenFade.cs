@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
@@ -8,7 +9,13 @@ public class ScreenFade : MonoBehaviour
 
     void Awake()
     {
-        fadeImage.color = new Color(0, 0, 0, 0);
+        fadeImage.color = new Color(0, 0, 0, 1);
+    }
+
+    IEnumerator Start()
+    {
+        yield return new WaitForSeconds(0.5f);
+        yield return FadeIn(2f);
     }
 
     public IEnumerator FadeOut(float duration)

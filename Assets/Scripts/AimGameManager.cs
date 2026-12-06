@@ -1,8 +1,10 @@
+
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
 using Unity.XR.CoreUtils;
 using TMPro;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 public class AimGameManager : MonoBehaviour
 {
@@ -12,11 +14,17 @@ public class AimGameManager : MonoBehaviour
     public XROrigin xrOrigin;
     public Transform spawnPoint;
     public ScreenFade screenFade;
+    public PlayerMovement playerMovement;
+    public GameObject teleportInteractor;
 
     public GameObject aimHUD;
     public TMP_Text timerText;
     public TMP_Text scoreText;
     public TMP_Text resultText;
+
+    public SlidingWall aimBarrier;
+
+    public bool IsCompleted { get; private set; }
 
     private List<Transform> remainingPositions = new List<Transform>();
     private GameObject currentTarget;
@@ -24,6 +32,7 @@ public class AimGameManager : MonoBehaviour
     private float timer;
     private bool gameActive;
     private bool isStarting;
+    private Coroutine hideHUDCoroutine;
 
     void Start()
     {
@@ -32,9 +41,20 @@ public class AimGameManager : MonoBehaviour
 
     public void StartGame()
     {
-        if (gameActive || isStarting) return;
+        if (gameActive || isStarting)
+            return;
+
+        if (hideHUDCoroutine != null)
+        {
+            StopCoroutine(hideHUDCoroutine);
+            hideHUDCoroutine = null;
+        }
 
         isStarting = true;
+
+        playerMovement.enabled = false;
+        teleportInteractor.GetComponent<XRRayInteractor>().enabled = false;
+
         startButton.SetActive(false);
         aimHUD.SetActive(false);
 
@@ -66,8 +86,10 @@ public class AimGameManager : MonoBehaviour
         }
 
         aimHUD.SetActive(true);
+
         resultText.text = "";
         timerText.text = "TIME: 30";
+        timerText.color = Color.white;
         scoreText.text = "TARGETS: 0/7";
 
         gameActive = true;
@@ -78,7 +100,8 @@ public class AimGameManager : MonoBehaviour
 
     void Update()
     {
-        if (!gameActive) return;
+        if (!gameActive)
+            return;
 
         timer -= Time.deltaTime;
 
@@ -98,7 +121,8 @@ public class AimGameManager : MonoBehaviour
 
     void SpawnTarget()
     {
-        if (remainingPositions.Count == 0) return;
+        if (remainingPositions.Count == 0)
+            return;
 
         int index = Random.Range(0, remainingPositions.Count);
 
@@ -112,11 +136,13 @@ public class AimGameManager : MonoBehaviour
 
     public void TargetHit()
     {
-        if (!gameActive) return;
+        if (!gameActive)
+            return;
 
         Destroy(currentTarget);
 
         score++;
+
         scoreText.text = "TARGETS: " + score + "/7";
 
         if (score >= 7)
@@ -133,7 +159,8 @@ public class AimGameManager : MonoBehaviour
     {
         gameActive = false;
 
-        startButton.SetActive(true);
+        playerMovement.enabled = true;
+        teleportInteractor.GetComponent<XRRayInteractor>().enabled = true;
 
         if (currentTarget != null)
         {
@@ -142,13 +169,34 @@ public class AimGameManager : MonoBehaviour
 
         if (success)
         {
+            IsCompleted = true;
+
             resultText.text = "COMPLETED";
             resultText.color = Color.green;
+
+            if (aimBarrier != null)
+            {
+                aimBarrier.OpenWall();
+            }
         }
         else
         {
             resultText.text = "FAILED";
             resultText.color = Color.red;
         }
+
+        startButton.SetActive(!IsCompleted);
+
+        hideHUDCoroutine = StartCoroutine(HideHUD());
+    }
+
+    IEnumerator HideHUD()
+    {
+        yield return new WaitForSeconds(5f);
+
+        aimHUD.SetActive(false);
+        resultText.text = "";
+
+        hideHUDCoroutine = null;
     }
 }
