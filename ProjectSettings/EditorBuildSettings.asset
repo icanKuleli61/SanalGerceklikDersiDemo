@@ -6,12 +6,18 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Sahne 1.unity
+    guid: 5af4c4b6c24ee554389d28dbbb7f5f3f
+  - enabled: 1
     path: Assets/Scenes/Sahne 2.unity
     guid: 1d91b806e73414a46af6b2989b41c1c6
   - enabled: 1
+    path: Assets/Scenes/Sahne3.unity
+    guid: ead9e2aaae99c0141b5fb5761ea5e22b
+  - enabled: 0
     path: "Assets/Scenes/At\xF6lye.unity"
     guid: 6619dccc0439bb543a4b8994e072a8a5
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Main VR Scene.unity
     guid: 39d818cce2a690f43b724f9254a2bd72
   m_configObjects:
