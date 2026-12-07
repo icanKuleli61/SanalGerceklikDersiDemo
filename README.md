@@ -2,9 +2,28 @@
 
 ## Proje Hakkında
 
-Bu proje, elektrikli araçların batarya değiştirme işlemlerini sanal gerçeklik (VR) ortamında simüle etmek amacıyla geliştirilmiştir.
+Bu proje, Kocaeli Üniversitesi Teknoloji Fakültesi Bilişim Sistemleri Mühendisliği Bölümü kapsamında, **Sanal Gerçeklik (VR) dersi** için geliştirilmiştir.
 
-Kullanıcı, VR ortamında elektrikli aracın bataryasına müdahale edebilir, batarya durumlarını inceleyebilir ve batarya değiştirme işlemlerini deneyimleyebilir.
+Projenin amacı, elektrikli araçların batarya değiştirme işlemlerini sanal gerçeklik ortamında simüle ederek kullanıcıya etkileşimli ve uygulamalı bir deneyim sunmaktır.
+
+Simülasyon kapsamında kullanıcıların VR ortamında nesnelerle fiziksel etkileşim kurması, batarya değiştirme süreçlerini deneyimlemesi ve batarya durumlarını incelemesi hedeflenmektedir.
+
+Proje geliştirme sürecinde aşağıdaki VR konuları üzerinde çalışılmıştır:
+
+- **VR'da Hareket ve Navigasyon:** Teleportation, Continuous Movement ve Snap Turn.
+- **Fiziksel Etkileşim:** Physics, Collision ve nesnelerin fiziksel davranışları.
+- **Nesne Etkileşimi:** Grabbing mekanizması ile nesneleri tutma, taşıma ve yerleştirme.
+- **VR Ortamı:** Etkileşimli sanal ortam ve kullanıcı deneyimi tasarımı.
+- **Batarya Simülasyonu:** Elektrikli araç bataryalarının durumlarının incelenmesi ve batarya değiştirme senaryoları.
+
+## Geliştirici Ekip
+
+Bu proje, Kocaeli Üniversitesi Teknoloji Fakültesi Bilişim Sistemleri Mühendisliği öğrencileri tarafından, Sanal Gerçeklik dersi kapsamında ortaklaşa geliştirilmiştir.
+
+| Geliştirici | GitHub |
+|---|---|
+| İlyas Can Yarımkol | [@icanKuleli61](https://github.com/icanKuleli61) |
+| Turkay Jafarli | [@jafarliturkay](https://github.com/jafarliturkay) |
 
 ## Kullanılan Teknolojiler
 
@@ -22,12 +41,10 @@ Kullanıcı, VR ortamında elektrikli aracın bataryasına müdahale edebilir, b
 
 ### 1. Gerekli Programlar
 
-Projeyi çalıştırmak için aşağıdaki programların kurulması gerekmektedir:
-
 - Unity Hub
 - Unity Editor 6000.5.2f1
 - Git
-- Visual Studio veya JetBrains Rider (C# geliştirme için)
+- Visual Studio veya JetBrains Rider
 
 ### 2. Unity Sürümünün Kurulması
 
@@ -35,30 +52,30 @@ Projeyi çalıştırmak için aşağıdaki programların kurulması gerekmektedi
 2. Installs bölümüne girin.
 3. Install Editor seçeneğine tıklayın.
 4. Unity 6000.5.2f1 sürümünü kurun.
-5. Gerekli geliştirme modüllerini hedef platformunuza göre seçin.
+5. Hedef platformunuza uygun geliştirme modüllerini seçin.
 
 ### 3. Projenin İndirilmesi
 
-Terminal veya Git Bash üzerinden:
+Git Bash veya terminal üzerinden:
 
 ```bash
 git clone REPOSITORY_URL
 ```
 
-`REPOSITORY_URL` yerine GitHub deposunun bağlantısını yazın.
-
-Alternatif olarak GitHub üzerinden Code → Download ZIP seçeneğiyle projeyi indirebilirsiniz.
+`REPOSITORY_URL` yerine projenin GitHub depo bağlantısını yazın.
 
 ### 4. Projenin Unity'de Açılması
 
 1. Unity Hub uygulamasını açın.
 2. Projects bölümüne girin.
-3. Add → Add project from disk seçeneğini kullanın.
-4. İndirdiğiniz `SanalGerceklikProje` klasörünü seçin.
+3. Add → Add project from disk seçeneğine tıklayın.
+4. İndirilen `SanalGerceklikProje` klasörünü seçin.
 5. Projeyi Unity 6000.5.2f1 sürümüyle açın.
-6. Unity'nin gerekli paketleri yüklemesini ve import işlemlerini tamamlamasını bekleyin.
+6. Gerekli paketlerin yüklenmesini ve Asset Import işleminin tamamlanmasını bekleyin.
 
-**Not:** Projede kullanılan paketler `Packages/manifest.json` dosyasında tanımlıdır. Unity, paketleri Package Manager üzerinden otomatik olarak çözümlemeye çalışır. İlk açılışta internet bağlantısı gerekebilir.
+### 5. Kullanılan Paketler
+
+Projede kullanılan Unity paketleri `Packages/manifest.json` dosyasında tanımlanmıştır. Unity, bu paketleri proje açılışında otomatik olarak yüklemeye çalışır.
 
 ## Proje Sahne Yapısı
 
@@ -74,27 +91,23 @@ Sahneler Unity içerisindeki Build Profiles bölümünden kontrol edilebilir.
 
 Proje, XR Interaction Toolkit ve OpenXR altyapısını kullanmaktadır.
 
-VR cihazıyla çalıştırmak için:
+VR cihazında çalıştırmak için:
 
-1. Hedef VR cihazının bağlantısını hazırlayın.
-2. Unity XR Plug-in Management ayarlarını kontrol edin.
-3. OpenXR yapılandırmasının hedef cihazla uyumlu olduğundan emin olun.
-4. Projeyi hedef platforma göre çalıştırın veya build alın.
+1. VR cihazının bağlantısını hazırlayın.
+2. XR Plug-in Management ayarlarını kontrol edin.
+3. OpenXR yapılandırmasını hedef cihaza uygun şekilde ayarlayın.
+4. Projeyi hedef platform için çalıştırın veya build alın.
 
-## Önemli Dosyalar
+## Önemli Proje Klasörleri
 
-- `Assets/`: Projenin sahneleri, scriptleri, modelleri ve diğer varlıkları.
-- `Packages/manifest.json`: Projede kullanılan Unity paketleri.
+- `Assets/`: Sahneler, C# scriptleri, modeller ve diğer proje varlıkları.
+- `Packages/`: Kullanılan Unity paketlerinin tanımları.
 - `ProjectSettings/`: Unity proje ayarları.
-- `ProjectSettings/EditorBuildSettings.asset`: Build işleminde kullanılan sahneler.
+- `ProjectSettings/EditorBuildSettings.asset`: Build işleminde kullanılacak sahneler.
 
-## Dikkat Edilmesi Gerekenler
+## Notlar
 
-- Projeyi mümkün olduğunca Unity 6000.5.2f1 sürümüyle açın.
-- İlk açılışta paketlerin yüklenmesini bekleyin.
-- Proje dosyalarını taşırken `Assets`, `Packages` ve `ProjectSettings` klasörlerini koruyun.
-- Çalışma sırasında oluşturulan `Library` klasörü Unity tarafından otomatik oluşturulur.
-
-## Geliştirici Ekibi
-
-Elektrikli Araç Batarya Değiştirme VR Simülasyonu Projesi
+- Projenin Unity 6000.5.2f1 sürümüyle açılması önerilir.
+- İlk açılışta paketlerin yüklenmesi için internet bağlantısı gerekebilir.
+- `Library` klasörü Unity tarafından otomatik oluşturulur.
+- Proje dosyalarını başka bir bilgisayara taşırken `Assets`, `Packages` ve `ProjectSettings` klasörleri korunmalıdır.
