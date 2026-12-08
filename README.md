@@ -4,9 +4,7 @@
 
 Bu proje, Kocaeli Üniversitesi Teknoloji Fakültesi Bilişim Sistemleri Mühendisliği Bölümü kapsamında, **Sanal Gerçeklik (VR) dersi** için geliştirilmiştir.
 
-Projenin amacı, elektrikli araçların batarya değiştirme işlemlerini sanal gerçeklik ortamında simüle ederek kullanıcıya etkileşimli ve uygulamalı bir deneyim sunmaktır.
-
-Simülasyon kapsamında kullanıcıların VR ortamında nesnelerle fiziksel etkileşim kurması, batarya değiştirme süreçlerini deneyimlemesi ve batarya durumlarını incelemesi hedeflenmektedir.
+Proje geliştirme sürecinde sanal gerçeklik ortamında kullanıcı hareketleri, fiziksel etkileşimler, nesne manipülasyonu ve kullanıcı deneyimi gibi temel VR bileşenleri üzerinde çalışılmıştır.
 
 Proje geliştirme sürecinde aşağıdaki VR konuları üzerinde çalışılmıştır:
 
@@ -14,7 +12,7 @@ Proje geliştirme sürecinde aşağıdaki VR konuları üzerinde çalışılmı�
 - **Fiziksel Etkileşim:** Physics, Collision ve nesnelerin fiziksel davranışları.
 - **Nesne Etkileşimi:** Grabbing mekanizması ile nesneleri tutma, taşıma ve yerleştirme.
 - **VR Ortamı:** Etkileşimli sanal ortam ve kullanıcı deneyimi tasarımı.
-- **Batarya Simülasyonu:** Elektrikli araç bataryalarının durumlarının incelenmesi ve batarya değiştirme senaryoları.
+
 
 ## Geliştirici Ekip
 
