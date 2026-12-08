@@ -1,4 +1,4 @@
-# Elektrikli Araç Batarya Değiştirme VR Simülasyonu
+# VR Simülasyonu
 
 ## Proje Hakkında
 
